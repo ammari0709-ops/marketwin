@@ -1,0 +1,1359 @@
+import { useState, useEffect, useRef } from "react";
+import {
+  ArrowRight,
+  BarChart3,
+  Code,
+  Globe,
+  Search,
+  Phone,
+  Mail,
+  Check,
+  ChevronDown,
+  Menu,
+  X,
+  Star,
+  Zap,
+  Target,
+  TrendingUp,
+  Users,
+  Award,
+  Send,
+  ArrowUpRight,
+  Sparkles,
+  Rocket,
+  MousePointer,
+  Megaphone,
+  Palette,
+  Play,
+  Shield,
+  Clock,
+  MessageSquare,
+} from "lucide-react";
+import { useScrollReveal, useCountUp } from "@/hooks/useScrollReveal";
+
+/* ============================================================
+   NAVBAR — Фиксированный хедер с эффектом скролла
+   ============================================================ */
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollTo = (id: string) => {
+    setMobileOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const navLinks = [
+    { label: "Услуги", id: "services" },
+    { label: "Кейсы", id: "cases" },
+    { label: "Процесс", id: "process" },
+    { label: "Отзывы", id: "testimonials" },
+    { label: "FAQ", id: "faq" },
+    { label: "Контакты", id: "contact" },
+  ];
+
+  return (
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "bg-[#030014]/80 backdrop-blur-xl border-b border-white/5 py-3"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        {/* Logo */}
+        <button onClick={() => scrollTo("hero")} className="flex items-center gap-2 group">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center font-bold text-white text-lg group-hover:scale-110 transition-transform">
+            N
+          </div>
+          <span className="text-xl font-bold text-white tracking-tight">
+            NEXUS
+          </span>
+        </button>
+
+        {/* Desktop links */}
+        <div className="hidden lg:flex items-center gap-8">
+          {navLinks.map((l) => (
+            <button
+              key={l.id}
+              onClick={() => scrollTo(l.id)}
+              className="text-sm text-gray-400 hover:text-white transition-colors relative group"
+            >
+              {l.label}
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-violet-500 group-hover:w-full transition-all duration-300" />
+            </button>
+          ))}
+        </div>
+
+        {/* CTA + Mobile toggle */}
+        <div className="flex items-center gap-4">
+          <button
+            onClick={() => scrollTo("contact")}
+            className="hidden sm:flex items-center gap-2 bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-semibold text-sm px-6 py-2.5 rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] hover:scale-105"
+          >
+            Обсудить проект
+            <ArrowRight size={16} />
+          </button>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden text-white p-2"
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
+      <div
+        className={`lg:hidden absolute top-full left-0 right-0 bg-[#030014]/95 backdrop-blur-xl border-b border-white/5 transition-all duration-300 ${
+          mobileOpen
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 -translate-y-4 pointer-events-none"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-4">
+          {navLinks.map((l) => (
+            <button
+              key={l.id}
+              onClick={() => scrollTo(l.id)}
+              className="text-left text-gray-300 hover:text-white text-lg py-2 border-b border-white/5 transition-colors"
+            >
+              {l.label}
+            </button>
+          ))}
+          <button
+            onClick={() => scrollTo("contact")}
+            className="mt-2 bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold py-3 rounded-full"
+          >
+            Обсудить проект
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+/* ============================================================
+   HERO — Внимание (Attention)
+   Первый экран: сильный оффер + CTA
+   ============================================================ */
+function HeroSection() {
+  return (
+    <section
+      id="hero"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#030014]"
+    >
+      {/* Background effects */}
+      <div className="absolute inset-0 bg-grid opacity-40" />
+      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-violet-600/20 rounded-full blur-[120px] animate-pulse-glow" />
+      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: "2s" }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-500/5 rounded-full blur-[100px]" />
+
+      {/* Floating decorative elements */}
+      <div className="absolute top-20 right-[15%] w-20 h-20 border border-violet-500/20 rounded-2xl rotate-12 animate-float" />
+      <div className="absolute bottom-32 left-[10%] w-16 h-16 border border-blue-500/20 rounded-full animate-float-reverse" />
+      <div className="absolute top-1/3 left-[8%] w-3 h-3 bg-violet-400 rounded-full animate-pulse-glow" />
+      <div className="absolute bottom-1/3 right-[12%] w-2 h-2 bg-blue-400 rounded-full animate-pulse-glow" style={{ animationDelay: "1s" }} />
+
+      {/* Content */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-[reveal-up_0.8s_ease_forwards]">
+          <Sparkles size={14} className="text-violet-400" />
+          <span className="text-sm text-gray-300">
+            Маркетинговое агентство полного цикла
+          </span>
+        </div>
+
+        {/* Headline */}
+        <h1
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 animate-[reveal-up_0.8s_ease_0.2s_forwards] opacity-0"
+        >
+          <span className="text-white">Превращаем маркетинг</span>
+          <br />
+          <span className="text-gradient-vivid">в вашу суперсилу</span>
+        </h1>
+
+        {/* Subheadline */}
+        <p
+          className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-[reveal-up_0.8s_ease_0.4s_forwards] opacity-0"
+        >
+          Генерируем лиды, увеличиваем продажи и масштабируем бизнес
+          с&nbsp;помощью data-driven стратегий и&nbsp;креатива мирового уровня
+        </p>
+
+        {/* CTAs */}
+        <div
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-[reveal-up_0.8s_ease_0.6s_forwards] opacity-0"
+        >
+          <button
+            onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+            className="group flex items-center gap-2 bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-semibold text-lg px-8 py-4 rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(139,92,246,0.5)] hover:scale-105"
+          >
+            Получить стратегию бесплатно
+            <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+          </button>
+          <button
+            onClick={() => document.getElementById("cases")?.scrollIntoView({ behavior: "smooth" })}
+            className="group flex items-center gap-2 border border-white/20 hover:border-violet-500/50 text-white font-semibold text-lg px-8 py-4 rounded-full transition-all duration-300 hover:bg-white/5"
+          >
+            <Play size={18} className="text-violet-400" />
+            Смотреть кейсы
+          </button>
+        </div>
+
+        {/* Trust indicators */}
+        <div className="mt-16 flex flex-wrap items-center justify-center gap-8 text-sm text-gray-500 animate-[reveal-up_0.8s_ease_0.8s_forwards] opacity-0">
+          <div className="flex items-center gap-2">
+            <Shield size={16} className="text-violet-400" />
+            <span>NDA с каждым клиентом</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Clock size={16} className="text-violet-400" />
+            <span>Результат за 14 дней</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Award size={16} className="text-violet-400" />
+            <span>Top-10 агентств России</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-[reveal-up_1s_ease_1s_forwards] opacity-0">
+        <span className="text-xs text-gray-500 uppercase tracking-widest">Scroll</span>
+        <div className="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center p-1.5">
+          <div className="w-1.5 h-1.5 bg-violet-400 rounded-full animate-bounce" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   PARTNERS — Социальное доказательство (логотипы)
+   ============================================================ */
+function PartnersSection() {
+  const partners = [
+    "СБЕРБАНК", "ЯНДЕКС", "OZON", "WILDBERRIES", "ТИНЬКОФФ",
+    "МТС", "МЕГАФОН", "LAMODA", "AVIASALES", "SKYENG"
+  ];
+
+  return (
+    <section className="relative py-16 bg-[#030014] border-y border-white/5 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 mb-8">
+        <p className="text-center text-sm text-gray-500 uppercase tracking-widest">
+          Нам доверяют лидеры рынка
+        </p>
+      </div>
+      <div className="relative">
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#030014] to-transparent z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#030014] to-transparent z-10" />
+        <div className="flex animate-marquee">
+          {[...partners, ...partners].map((name, i) => (
+            <div
+              key={i}
+              className="flex-shrink-0 mx-8 sm:mx-12 flex items-center justify-center h-12"
+            >
+              <span className="text-xl sm:text-2xl font-bold text-white/10 hover:text-white/20 transition-colors whitespace-nowrap tracking-wider">
+                {name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   STATS — Цифры (социальное доказательство)
+   ============================================================ */
+function StatCard({
+  value,
+  suffix,
+  label,
+  icon: Icon,
+}: {
+  value: number;
+  suffix: string;
+  label: string;
+  icon: typeof TrendingUp;
+}) {
+  const { count, ref } = useCountUp(value);
+  return (
+    <div ref={ref} className="text-center p-6 sm:p-8 rounded-2xl glass hover:bg-white/[0.06] transition-all duration-300 group">
+      <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 mb-4 group-hover:scale-110 transition-transform">
+        <Icon size={22} />
+      </div>
+      <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-2">
+        {count}
+        <span className="text-violet-400">{suffix}</span>
+      </div>
+      <p className="text-gray-400 text-sm">{label}</p>
+    </div>
+  );
+}
+
+function StatsSection() {
+  const { ref, isRevealed } = useScrollReveal();
+
+  const stats = [
+    { value: 150, suffix: "+", label: "Довольных клиентов", icon: Users },
+    { value: 500, suffix: "+", label: "Реализованных проектов", icon: Rocket },
+    { value: 320, suffix: "%", label: "Средний рост продаж", icon: TrendingUp },
+    { value: 95, suffix: "%", label: "Клиентов продлевают", icon: Award },
+  ];
+
+  return (
+    <section className="relative py-20 sm:py-28 bg-[#030014]">
+      <div className="absolute inset-0 bg-grid opacity-30" />
+      <div
+        ref={ref}
+        className={`relative max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 scroll-reveal ${isRevealed ? "revealed" : ""}`}
+      >
+        {stats.map((s, i) => (
+          <StatCard key={i} {...s} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   SERVICES — Интерес (Interest)
+   Что мы делаем — услуги
+   ============================================================ */
+function ServicesSection() {
+  const { ref, isRevealed } = useScrollReveal();
+
+  const services = [
+    {
+      icon: Target,
+      title: "Performance-маркетинг",
+      description: "Контекстная и таргетированная реклама с оптимизацией по CPA. Каждый рубль работает на результат.",
+      features: ["Яндекс.Директ", "Google Ads", "VK Ads", "MyTarget"],
+    },
+    {
+      icon: Megaphone,
+      title: "SMM и контент-маркетинг",
+      description: "Стратегия, контент-план, продакшн и ведение аккаунтов. Создаём бренды, которые любят.",
+      features: ["Telegram", "VK", "YouTube", "Reels"],
+    },
+    {
+      icon: Search,
+      title: "SEO-продвижение",
+      description: "Органический трафик, который растёт каждый месяц. Выводим сайты в топ-3 поисковой выдачи.",
+      features: ["Аудит", "Семантика", "Оптимизация", "Линкбилдинг"],
+    },
+    {
+      icon: Code,
+      title: "Веб-разработка",
+      description: "Сайты и лендинги, которые конвертируют. Современный дизайн + высокая производительность.",
+      features: ["Landing", "Корпоративный", "E-commerce", "SaaS"],
+    },
+    {
+      icon: Palette,
+      title: "Брендинг и дизайн",
+      description: "Формируем уникальную идентичность бренда. От логотипа до полной дизайн-системы.",
+      features: ["Логотип", "Фирменный стиль", "Гайдлайн", "Упаковка"],
+    },
+    {
+      icon: BarChart3,
+      title: "Аналитика и стратегия",
+      description: "Data-driven подход к маркетингу. Глубокий анализ, стратегия роста и сквозная аналитика.",
+      features: ["CJM", "Unit-экономика", "BI-дашборды", "A/B тесты"],
+    },
+  ];
+
+  return (
+    <section id="services" className="relative py-20 sm:py-28 bg-[#030014]">
+      <div className="absolute inset-0 bg-grid opacity-20" />
+      <div className="absolute top-0 left-1/4 w-64 h-64 bg-violet-600/10 rounded-full blur-[100px]" />
+      <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px]" />
+
+      <div
+        ref={ref}
+        className={`relative max-w-7xl mx-auto px-4 sm:px-6 scroll-reveal ${isRevealed ? "revealed" : ""}`}
+      >
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-violet-300 mb-4">
+            <Zap size={14} />
+            Наши услуги
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
+            Полный спектр <span className="text-gradient-vivid">digital-услуг</span>
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+            Комплексный подход к маркетингу — от стратегии до реализации.
+            Все инструменты под одной крышей.
+          </p>
+        </div>
+
+        {/* Services grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((s, i) => (
+            <div
+              key={i}
+              className={`group relative p-6 sm:p-8 rounded-2xl glass hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(139,92,246,0.1)] scroll-reveal-delay-${i < 5 ? i + 1 : 5}`}
+              style={{ transitionDelay: `${i * 0.1}s` }}
+            >
+              {/* Hover gradient border */}
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl" />
+
+              <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600/20 to-blue-600/20 text-violet-400 mb-5 group-hover:scale-110 transition-transform duration-300">
+                <s.icon size={26} />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">{s.title}</h3>
+              <p className="text-gray-400 text-sm leading-relaxed mb-5">
+                {s.description}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {s.features.map((f, j) => (
+                  <span
+                    key={j}
+                    className="text-xs px-3 py-1 rounded-full bg-white/5 text-gray-400 border border-white/5"
+                  >
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   CASE STUDIES — Желание (Desire)
+   Реальные результаты
+   ============================================================ */
+function CaseStudiesSection() {
+  const { ref, isRevealed } = useScrollReveal();
+
+  const cases = [
+    {
+      title: "E-commerce бренд одежды",
+      category: "Performance + SMM",
+      gradient: "from-violet-600 to-purple-600",
+      metrics: [
+        { label: "Рост продаж", value: "+340%" },
+        { label: "ROAS", value: "5.2x" },
+        { label: "Новых клиентов", value: "12 000+" },
+      ],
+      description: "Комплексная стратегия: performance-маркетинг + influence-маркетинг + ретаргетинг. За 4 месяца вывели бренд в прибыль.",
+    },
+    {
+      title: "SaaS-платформа для бизнеса",
+      category: "SEO + Контент",
+      gradient: "from-blue-600 to-cyan-600",
+      metrics: [
+        { label: "Органический трафик", value: "+520%" },
+        { label: "Лидов в месяц", value: "800+" },
+        { label: "Стоимость лида", value: "−67%" },
+      ],
+      description: "SEO-стратегия + контент-маркетинг + оптимизация конверсии. Из 0 органического трафика до 50K визитов в месяц.",
+    },
+    {
+      title: "Сеть ресторанов",
+      category: "Брендинг + Digital",
+      gradient: "from-orange-600 to-red-600",
+      metrics: [
+        { label: "Узнаваемость", value: "+280%" },
+        { label: "Посещаемость", value: "+156%" },
+        { label: "Средний чек", value: "+23%" },
+      ],
+      description: "Ребрендинг + запуск digital-стратегии + гео-таргетинг + работа с отзывами. Полная трансформация бренда.",
+    },
+  ];
+
+  return (
+    <section id="cases" className="relative py-20 sm:py-28 bg-[#0a0618]">
+      <div className="absolute inset-0 bg-grid opacity-20" />
+
+      <div
+        ref={ref}
+        className={`relative max-w-7xl mx-auto px-4 sm:px-6 scroll-reveal ${isRevealed ? "revealed" : ""}`}
+      >
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-violet-300 mb-4">
+            <TrendingUp size={14} />
+            Кейсы
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
+            Результаты, которые <span className="text-gradient-vivid">говорят сами</span>
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+            Не обещаем — показываем. Реальные цифры реальных клиентов.
+          </p>
+        </div>
+
+        {/* Cases grid */}
+        <div className="grid lg:grid-cols-3 gap-6">
+          {cases.map((c, i) => (
+            <div
+              key={i}
+              className="group relative rounded-2xl overflow-hidden glass hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-2"
+              style={{ transitionDelay: `${i * 0.15}s` }}
+            >
+              {/* Gradient header */}
+              <div className={`h-48 bg-gradient-to-br ${c.gradient} relative overflow-hidden`}>
+                <div className="absolute inset-0 bg-black/20" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center">
+                    <span className="inline-block text-xs font-semibold text-white/80 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full mb-3">
+                      {c.category}
+                    </span>
+                    <h3 className="text-xl font-bold text-white px-4">{c.title}</h3>
+                  </div>
+                </div>
+                {/* Decorative circles */}
+                <div className="absolute -top-8 -right-8 w-32 h-32 bg-white/10 rounded-full" />
+                <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-white/10 rounded-full" />
+              </div>
+
+              {/* Metrics */}
+              <div className="p-6">
+                <div className="grid grid-cols-3 gap-3 mb-5">
+                  {c.metrics.map((m, j) => (
+                    <div key={j} className="text-center">
+                      <div className="text-lg sm:text-xl font-bold text-white">
+                        {m.value}
+                      </div>
+                      <div className="text-xs text-gray-500 mt-1">{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  {c.description}
+                </p>
+                <button className="mt-5 flex items-center gap-1 text-sm text-violet-400 hover:text-violet-300 transition-colors group/btn">
+                  Подробнее
+                  <ArrowUpRight size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   PROCESS — Как мы работаем
+   ============================================================ */
+function ProcessSection() {
+  const { ref, isRevealed } = useScrollReveal();
+
+  const steps = [
+    {
+      num: "01",
+      title: "Аудит и аналитика",
+      description: "Глубокий анализ вашего бизнеса, конкурентов и рынка. Выявляем точки роста и узкие места.",
+      icon: Search,
+    },
+    {
+      num: "02",
+      title: "Стратегия и планирование",
+      description: "Разрабатываем персональную стратегию с конкретными KPI, бюджетами и таймлайном.",
+      icon: Target,
+    },
+    {
+      num: "03",
+      title: "Реализация и запуск",
+      description: "Команда из 5-8 специалистов работает над вашим проектом. Еженедельные отчёты.",
+      icon: Rocket,
+    },
+    {
+      num: "04",
+      title: "Оптимизация и масштабирование",
+      description: "Анализируем данные, оптимизируем кампании и масштабируем успешные каналы.",
+      icon: TrendingUp,
+    },
+  ];
+
+  return (
+    <section id="process" className="relative py-20 sm:py-28 bg-[#030014]">
+      <div className="absolute inset-0 bg-grid opacity-20" />
+      <div className="absolute top-1/2 left-0 w-96 h-96 bg-violet-600/5 rounded-full blur-[100px]" />
+
+      <div
+        ref={ref}
+        className={`relative max-w-7xl mx-auto px-4 sm:px-6 scroll-reveal ${isRevealed ? "revealed" : ""}`}
+      >
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-violet-300 mb-4">
+            <Globe size={14} />
+            Процесс
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
+            Чёткий процесс — <span className="text-gradient-vivid">чёткий результат</span>
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+            4 этапа от первого звонка до масштабирования вашего бизнеса
+          </p>
+        </div>
+
+        {/* Steps */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          {/* Connection line (desktop) */}
+          <div className="hidden lg:block absolute top-1/2 left-[12%] right-[12%] h-px bg-gradient-to-r from-violet-500/30 via-blue-500/30 to-violet-500/30" />
+
+          {steps.map((step, i) => (
+            <div
+              key={i}
+              className="relative group"
+              style={{ transitionDelay: `${i * 0.15}s` }}
+            >
+              <div className="relative p-6 sm:p-8 rounded-2xl glass hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1 text-center h-full">
+                {/* Step number */}
+                <div className="relative mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600/20 to-blue-600/20 border border-violet-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <span className="text-2xl font-extrabold text-gradient-vivid">
+                    {step.num}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/5 text-violet-400 mx-auto mb-4">
+                  <step.icon size={20} />
+                </div>
+
+                <h3 className="text-lg font-bold text-white mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   TESTIMONIALS — Желание (Desire)
+   Отзывы реальных клиентов
+   ============================================================ */
+function TestimonialsSection() {
+  const { ref, isRevealed } = useScrollReveal();
+
+  const testimonials = [
+    {
+      name: "Алексей Петров",
+      position: "CEO, TechStart",
+      text: "За 3 месяца работы с NEXUS мы увеличили продажи на 280%. Команда работает как часы — аналитика, креатив, performance. Лучшее агентство, с которым мы работали.",
+      rating: 5,
+      avatar: "АП",
+    },
+    {
+      name: "Мария Козлова",
+      position: "CMO, FoodDelivery Pro",
+      text: "Пришли с нулевым трафиком, а через полгода у нас 80К органических визитов в месяц. SEO-отдел NEXUS — магия. Отдельное спасибо за прозрачную отчётность.",
+      rating: 5,
+      avatar: "МК",
+    },
+    {
+      name: "Дмитрий Волков",
+      position: "Основатель, VOLTA Fitness",
+      text: "Ребрендинг + digital-стратегия от NEXUS изменили наш бизнес. Посещаемость клубов выросла на 156%, а стоимость привлечения клиента снизилась вдвое.",
+      rating: 5,
+      avatar: "ДВ",
+    },
+  ];
+
+  return (
+    <section id="testimonials" className="relative py-20 sm:py-28 bg-[#0a0618]">
+      <div className="absolute inset-0 bg-grid opacity-20" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-[100px]" />
+
+      <div
+        ref={ref}
+        className={`relative max-w-7xl mx-auto px-4 sm:px-6 scroll-reveal ${isRevealed ? "revealed" : ""}`}
+      >
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-violet-300 mb-4">
+            <MessageSquare size={14} />
+            Отзывы
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
+            Клиенты <span className="text-gradient-vivid">рекомендуют нас</span>
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+            95% клиентов продлевают сотрудничество. Вот почему.
+          </p>
+        </div>
+
+        {/* Testimonials grid */}
+        <div className="grid md:grid-cols-3 gap-6">
+          {testimonials.map((t, i) => (
+            <div
+              key={i}
+              className="relative p-6 sm:p-8 rounded-2xl glass hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1 flex flex-col"
+              style={{ transitionDelay: `${i * 0.15}s` }}
+            >
+              {/* Stars */}
+              <div className="flex gap-1 mb-5">
+                {Array.from({ length: t.rating }).map((_, j) => (
+                  <Star key={j} size={16} className="fill-yellow-400 text-yellow-400" />
+                ))}
+              </div>
+
+              {/* Quote */}
+              <p className="text-gray-300 leading-relaxed flex-1 text-sm sm:text-base">
+                "{t.text}"
+              </p>
+
+              {/* Author */}
+              <div className="flex items-center gap-3 mt-6 pt-6 border-t border-white/5">
+                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center text-sm font-bold text-white">
+                  {t.avatar}
+                </div>
+                <div>
+                  <div className="font-semibold text-white text-sm">
+                    {t.name}
+                  </div>
+                  <div className="text-xs text-gray-500">{t.position}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   WHY US — Преимущества
+   ============================================================ */
+function WhyUsSection() {
+  const { ref, isRevealed } = useScrollReveal();
+
+  const advantages = [
+    {
+      icon: BarChart3,
+      title: "Data-driven подход",
+      text: "Все решения основаны на данных, а не интуиции. Используем 15+ аналитических инструментов.",
+    },
+    {
+      icon: Users,
+      title: "Команда из 30+ экспертов",
+      text: "Маркетологи, дизайнеры, разработчики, аналитики — все в штате. Никакого аутсорса.",
+    },
+    {
+      icon: Shield,
+      title: "Гарантия результата",
+      text: "Прописываем KPI в договоре. Не достигли — возвращаем деньги. Без риска для вас.",
+    },
+    {
+      icon: Zap,
+      title: "Скорость запуска",
+      text: "Первые рекламные кампании запускаем за 72 часа. Результаты — с первой недели.",
+    },
+    {
+      icon: Globe,
+      title: "Полный цикл",
+      text: "От аудита до масштабирования. Один подрядчик вместо десяти фрилансеров.",
+    },
+    {
+      icon: MousePointer,
+      title: "Прозрачность",
+      text: "Еженедельные отчёты, доступ к аналитике 24/7, личный менеджер на связи.",
+    },
+  ];
+
+  return (
+    <section className="relative py-20 sm:py-28 bg-[#030014]">
+      <div className="absolute inset-0 bg-grid opacity-20" />
+
+      <div
+        ref={ref}
+        className={`relative max-w-7xl mx-auto px-4 sm:px-6 scroll-reveal ${isRevealed ? "revealed" : ""}`}
+      >
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left: Heading */}
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-violet-300 mb-4">
+              <Award size={14} />
+              Почему мы
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-6">
+              Чем мы{" "}
+              <span className="text-gradient-vivid">отличаемся</span> от других агентств
+            </h2>
+            <p className="text-gray-400 text-lg leading-relaxed mb-8">
+              Мы — не просто подрядчик. Мы становимся частью вашей команды,
+              погружаемся в бизнес и работаем на результат как свой.
+            </p>
+            <button
+              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              className="flex items-center gap-2 text-violet-400 hover:text-violet-300 font-semibold transition-colors group"
+            >
+              Обсудить сотрудничество
+              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+
+          {/* Right: Grid */}
+          <div className="grid sm:grid-cols-2 gap-4">
+            {advantages.map((a, i) => (
+              <div
+                key={i}
+                className="group p-5 rounded-xl glass hover:bg-white/[0.06] transition-all duration-300"
+              >
+                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-violet-500/10 text-violet-400 mb-3 group-hover:scale-110 transition-transform">
+                  <a.icon size={18} />
+                </div>
+                <h4 className="font-semibold text-white text-sm mb-1">
+                  {a.title}
+                </h4>
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  {a.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   FAQ — Снятие возражений
+   ============================================================ */
+function FAQSection() {
+  const { ref, isRevealed } = useScrollReveal();
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const faqs = [
+    {
+      q: "Сколько стоят ваши услуги?",
+      a: "Стоимость зависит от набора услуг и объёма работ. Мы предлагаем гибкие тарифы от 150 000 ₽/мес для малого бизнеса до индивидуальных решений для крупных компаний. Первая консультация и аудит — бесплатно.",
+    },
+    {
+      q: "Какие гарантии результата вы даёте?",
+      a: "Мы прописываем KPI в договоре. Если не достигаем оговорённых показателей — возвращаем деньги за последний месяц. За 5 лет работы этого не случалось ни разу.",
+    },
+    {
+      q: "Через сколько я увижу первые результаты?",
+      a: "Первые результаты в performance-маркетинге видны уже на 2-3 неделе. SEO-эффект нарастает с 2-3 месяца. SMM показывает вовлечённость с первого месяца. Мы всегда начинаем с quick wins.",
+    },
+    {
+      q: "Работаете ли вы с малым бизнесом?",
+      a: "Да! У нас есть специальные пакеты для малого бизнеса. Мы помогаем стартапам и небольшим компаниям масштабироваться с минимальным бюджетом и максимальной эффективностью.",
+    },
+    {
+      q: "Как выглядит процесс отчётности?",
+      a: "Еженедельные мини-отчёты по ключевым метрикам + ежемесячный подробный отчёт с аналитикой, выводами и планом на следующий период. Плюс доступ к live-дашборду 24/7.",
+    },
+    {
+      q: "Можно ли начать с одной услуги?",
+      a: "Конечно. Многие клиенты начинают с одного направления и расширяют сотрудничество по мере роста. Мы рекомендуем, но не навязываем комплексный подход.",
+    },
+  ];
+
+  return (
+    <section id="faq" className="relative py-20 sm:py-28 bg-[#0a0618]">
+      <div className="absolute inset-0 bg-grid opacity-20" />
+
+      <div
+        ref={ref}
+        className={`relative max-w-3xl mx-auto px-4 sm:px-6 scroll-reveal ${isRevealed ? "revealed" : ""}`}
+      >
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-violet-300 mb-4">
+            <MessageSquare size={14} />
+            FAQ
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
+            Часто задаваемые <span className="text-gradient-vivid">вопросы</span>
+          </h2>
+          <p className="text-gray-400 text-lg">
+            Не нашли ответ? Напишите нам — ответим за 15 минут.
+          </p>
+        </div>
+
+        {/* Accordion */}
+        <div className="space-y-3">
+          {faqs.map((faq, i) => (
+            <div
+              key={i}
+              className="rounded-xl glass overflow-hidden transition-all duration-300 hover:bg-white/[0.04]"
+            >
+              <button
+                onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                className="w-full flex items-center justify-between p-5 sm:p-6 text-left"
+              >
+                <span className="font-semibold text-white text-sm sm:text-base pr-4">
+                  {faq.q}
+                </span>
+                <ChevronDown
+                  size={20}
+                  className={`flex-shrink-0 text-violet-400 transition-transform duration-300 ${
+                    openIndex === i ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              <div
+                className={`transition-all duration-300 ease-in-out ${
+                  openIndex === i
+                    ? "max-h-60 opacity-100"
+                    : "max-h-0 opacity-0"
+                } overflow-hidden`}
+              >
+                <p className="px-5 sm:px-6 pb-5 sm:pb-6 text-gray-400 text-sm leading-relaxed">
+                  {faq.a}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   CTA — Действие (Action)
+   Финальный призыв к действию
+   ============================================================ */
+function CTASection() {
+  const { ref, isRevealed } = useScrollReveal();
+
+  return (
+    <section className="relative py-20 sm:py-28 bg-[#030014] overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0 bg-gradient-to-br from-violet-600/10 via-transparent to-blue-600/10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-600/10 rounded-full blur-[150px]" />
+
+      <div
+        ref={ref}
+        className={`relative max-w-4xl mx-auto px-4 sm:px-6 text-center scroll-reveal ${isRevealed ? "revealed" : ""}`}
+      >
+        <div className="p-8 sm:p-12 lg:p-16 rounded-3xl glass-strong relative overflow-hidden">
+          {/* Decorative corner gradients */}
+          <div className="absolute top-0 left-0 w-32 h-32 bg-violet-600/20 rounded-full blur-[60px] -translate-x-1/2 -translate-y-1/2" />
+          <div className="absolute bottom-0 right-0 w-32 h-32 bg-blue-600/20 rounded-full blur-[60px] translate-x-1/2 translate-y-1/2" />
+
+          <div className="relative">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 text-sm text-violet-300 mb-6">
+              <Sparkles size={14} />
+              Бесплатная консультация
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-5">
+              Готовы к <span className="text-gradient-vivid">взрывному росту?</span>
+            </h2>
+            <p className="text-gray-400 text-lg max-w-xl mx-auto mb-8">
+              Оставьте заявку — проведём бесплатный аудит вашего маркетинга
+              и покажем, как увеличить продажи минимум на 200%
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button
+                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                className="group flex items-center gap-2 bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-bold text-lg px-10 py-4 rounded-full transition-all duration-300 hover:shadow-[0_0_50px_rgba(139,92,246,0.5)] hover:scale-105"
+              >
+                Получить аудит бесплатно
+                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+              </button>
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <Check size={16} className="text-green-400" />
+                Ответим за 15 минут
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   CONTACT — Форма захвата лидов
+   ============================================================ */
+function ContactSection() {
+  const { ref, isRevealed } = useScrollReveal();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    budget: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Здесь подключить отправку на API
+    console.log("Form submitted:", formData);
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 5000);
+  };
+
+  const inputClass =
+    "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500/50 focus:bg-white/[0.07] transition-all duration-300 text-sm";
+
+  return (
+    <section id="contact" className="relative py-20 sm:py-28 bg-[#0a0618]">
+      <div className="absolute inset-0 bg-grid opacity-20" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-violet-600/5 rounded-full blur-[100px]" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/5 rounded-full blur-[100px]" />
+
+      <div
+        ref={ref}
+        className={`relative max-w-7xl mx-auto px-4 sm:px-6 scroll-reveal ${isRevealed ? "revealed" : ""}`}
+      >
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          {/* Left: Info */}
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-violet-300 mb-4">
+              <Send size={14} />
+              Контакты
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-6">
+              Давайте <span className="text-gradient-vivid">обсудим</span> ваш проект
+            </h2>
+            <p className="text-gray-400 text-lg leading-relaxed mb-10">
+              Заполните форму или свяжитесь с нами напрямую. Мы ответим в течение
+              15 минут в рабочее время.
+            </p>
+
+            {/* Contact info */}
+            <div className="space-y-5">
+              <a
+                href="tel:+79991234567"
+                className="flex items-center gap-4 group"
+              >
+                <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform">
+                  <Phone size={20} />
+                </div>
+                <div>
+                  <div className="text-sm text-gray-500">Телефон</div>
+                  <div className="text-white font-semibold">
+                    +7 (999) 123-45-67
+                  </div>
+                </div>
+              </a>
+              <a
+                href="mailto:hello@nexus.agency"
+                className="flex items-center gap-4 group"
+              >
+                <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform">
+                  <Mail size={20} />
+                </div>
+                <div>
+                  <div className="text-sm text-gray-500">Email</div>
+                  <div className="text-white font-semibold">
+                    hello@nexus.agency
+                  </div>
+                </div>
+              </a>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-violet-400">
+                  <Clock size={20} />
+                </div>
+                <div>
+                  <div className="text-sm text-gray-500">Время работы</div>
+                  <div className="text-white font-semibold">
+                    Пн–Пт, 10:00–19:00 МСК
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Social proof mini */}
+            <div className="mt-10 p-5 rounded-xl glass">
+              <div className="flex items-center gap-2 mb-2">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} size={14} className="fill-yellow-400 text-yellow-400" />
+                ))}
+                <span className="text-sm text-gray-400 ml-1">4.9/5</span>
+              </div>
+              <p className="text-sm text-gray-400">
+                Средняя оценка от 150+ клиентов за 5 лет работы
+              </p>
+            </div>
+          </div>
+
+          {/* Right: Form */}
+          <div className="p-6 sm:p-8 rounded-2xl glass-strong">
+            {submitted ? (
+              <div className="flex flex-col items-center justify-center h-full py-12 text-center">
+                <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-4">
+                  <Check size={28} className="text-green-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">
+                  Заявка отправлена!
+                </h3>
+                <p className="text-gray-400">
+                  Мы свяжемся с вами в течение 15 минут
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <h3 className="text-xl font-bold text-white mb-2">
+                  Оставить заявку
+                </h3>
+                <p className="text-sm text-gray-500 mb-6">
+                  Бесплатная консультация + аудит маркетинга
+                </p>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    placeholder="Ваше имя *"
+                    required
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    className={inputClass}
+                  />
+                  <input
+                    type="email"
+                    placeholder="Email *"
+                    required
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <input
+                    type="tel"
+                    placeholder="Телефон *"
+                    required
+                    value={formData.phone}
+                    onChange={(e) =>
+                      setFormData({ ...formData, phone: e.target.value })
+                    }
+                    className={inputClass}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Компания"
+                    value={formData.company}
+                    onChange={(e) =>
+                      setFormData({ ...formData, company: e.target.value })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+
+                <select
+                  value={formData.budget}
+                  onChange={(e) =>
+                    setFormData({ ...formData, budget: e.target.value })
+                  }
+                  className={`${inputClass} ${!formData.budget && "text-gray-500"}`}
+                >
+                  <option value="">Примерный бюджет в месяц</option>
+                  <option value="150-300k">150 000 – 300 000 ₽</option>
+                  <option value="300-500k">300 000 – 500 000 ₽</option>
+                  <option value="500k-1m">500 000 – 1 000 000 ₽</option>
+                  <option value="1m+">Более 1 000 000 ₽</option>
+                </select>
+
+                <textarea
+                  placeholder="Расскажите кратко о вашем проекте и целях..."
+                  rows={4}
+                  value={formData.message}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  className={`${inputClass} resize-none`}
+                />
+
+                <button
+                  type="submit"
+                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-bold py-4 rounded-xl transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] hover:scale-[1.02]"
+                >
+                  Отправить заявку
+                  <Send size={18} />
+                </button>
+
+                <p className="text-center text-xs text-gray-600">
+                  Нажимая кнопку, вы соглашаетесь с{" "}
+                  <a href="#" className="text-violet-400 hover:underline">
+                    политикой конфиденциальности
+                  </a>
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+function Footer() {
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <footer className="relative bg-[#030014] border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          {/* Brand */}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center font-bold text-white text-lg">
+                N
+              </div>
+              <span className="text-xl font-bold text-white">NEXUS</span>
+            </div>
+            <p className="text-sm text-gray-500 leading-relaxed mb-4">
+              Маркетинговое агентство полного цикла. Превращаем маркетинг
+              в конкурентное преимущество вашего бизнеса.
+            </p>
+            {/* Social icons */}
+            <div className="flex gap-3">
+              {["TG", "VK", "YT", "IN"].map((s, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  className="w-9 h-9 rounded-lg glass flex items-center justify-center text-xs text-gray-400 hover:text-white hover:bg-violet-500/20 transition-all"
+                >
+                  {s}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <div>
+            <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">
+              Навигация
+            </h4>
+            <div className="space-y-2.5">
+              {[
+                { label: "Услуги", id: "services" },
+                { label: "Кейсы", id: "cases" },
+                { label: "Процесс", id: "process" },
+                { label: "Отзывы", id: "testimonials" },
+                { label: "FAQ", id: "faq" },
+              ].map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => scrollTo(link.id)}
+                  className="block text-sm text-gray-500 hover:text-violet-400 transition-colors"
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">
+              Услуги
+            </h4>
+            <div className="space-y-2.5">
+              {[
+                "Performance-маркетинг",
+                "SMM и контент",
+                "SEO-продвижение",
+                "Веб-разработка",
+                "Брендинг",
+                "Аналитика",
+              ].map((s) => (
+                <div key={s} className="text-sm text-gray-500">
+                  {s}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">
+              Контакты
+            </h4>
+            <div className="space-y-2.5 text-sm text-gray-500">
+              <a href="tel:+79991234567" className="block hover:text-violet-400 transition-colors">
+                +7 (999) 123-45-67
+              </a>
+              <a href="mailto:hello@nexus.agency" className="block hover:text-violet-400 transition-colors">
+                hello@nexus.agency
+              </a>
+              <p>Москва, Пресненская наб. 12</p>
+              <p>Пн–Пт, 10:00–19:00</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-gray-600">
+            © {new Date().getFullYear()} NEXUS Agency. Все права защищены.
+          </p>
+          <div className="flex gap-4 text-xs text-gray-600">
+            <a href="#" className="hover:text-violet-400 transition-colors">
+              Политика конфиденциальности
+            </a>
+            <a href="#" className="hover:text-violet-400 transition-colors">
+              Оферта
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ============================================================
+   HOME PAGE — Собираем все секции в воронку продаж
+   ============================================================ */
+export default function Home() {
+  // Scroll to top on mount
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="bg-[#030014] text-white min-h-screen overflow-x-hidden">
+      <Navbar />
+      {/* TOFU — Привлечение внимания */}
+      <HeroSection />
+      <PartnersSection />
+      <StatsSection />
+      {/* MOFU — Интерес и желание */}
+      <ServicesSection />
+      <CaseStudiesSection />
+      <ProcessSection />
+      <WhyUsSection />
+      <TestimonialsSection />
+      {/* BOFU — Снятие возражений и конверсия */}
+      <FAQSection />
+      <CTASection />
+      <ContactSection />
+      <Footer />
+    </div>
+  );
+} 
